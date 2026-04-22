@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSphere — Virtual Classroom Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">EduSphere</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#units" class="nav-link">Curriculum</a></li>
+        <li><a href="#classroom" class="nav-link">Classroom</a></li>
+        <li><a href="#tools" class="nav-link">Tools</a></li>
+        <li><a href="#collaborate" class="nav-link">Collaborate</a></li>
+        <li><a href="#enroll" class="nav-link">Enroll</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-outline" id="loginBtn">Sign In</button>
+        <button class="btn-primary" id="startBtn">Start Learning</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HERO ══════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Live Sessions Available Now
+      </div>
+      <h1 class="hero-title">
+        Where Learning<br />
+        <em>Comes Alive</em>
+      </h1>
+      <p class="hero-sub">
+        A next-generation virtual classroom built for full-stack web development mastery — interactive, real-time, and deeply engaging from Unit I to Unit VI.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero-primary" onclick="scrollToSection('classroom')">
+          Enter Classroom
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-hero-outline" onclick="scrollToSection('units')">
+          View Curriculum
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="6">0</span>
+          <span class="stat-label">Units</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="48">0</span>
+          <span class="stat-label">Lessons</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="1240">0</span>
+          <span class="stat-label">Learners</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="window-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="window-title">main.ts — EduSphere</span>
+        </div>
+        <div class="code-content" id="codeTyper">
+          <div class="code-line"><span class="kw">interface</span> <span class="type">Student</span> <span class="punct">{</span></div>
+          <div class="code-line pad"><span class="prop">name</span><span class="punct">:</span> <span class="type">string</span><span class="punct">;</span></div>
+          <div class="code-line pad"><span class="prop">unit</span><span class="punct">:</span> <span class="type">number</span><span class="punct">;</span></div>
+          <div class="code-line pad"><span class="prop">progress</span><span class="punct">:</span> <span class="type">Promise</span><span class="punct">&lt;</span><span class="type">Mastery</span><span class="punct">&gt;;</span></div>
+          <div class="code-line"><span class="punct">}</span></div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="kw">const</span> <span class="var">learn</span> <span class="punct">=</span> <span class="kw">async</span> <span class="punct">(</span><span class="var">s</span><span class="punct">:</span> <span class="type">Student</span><span class="punct">)</span> <span class="punct">=&gt; {</span></div>
+          <div class="code-line pad"><span class="kw">const</span> <span class="var">skill</span> <span class="punct">=</span> <span class="kw">await</span> <span class="fn">s</span><span class="punct">.</span><span class="fn">progress</span><span class="punct">;</span></div>
+          <div class="code-line pad"><span class="fn">console</span><span class="punct">.</span><span class="fn">log</span><span class="punct">(</span><span class="str">`✓ </span><span class="punct">${</span><span class="var">s</span><span class="punct">.</span><span class="prop">name</span><span class="punct">}</span><span class="str"> mastered Unit </span><span class="punct">${</span><span class="var">s</span><span class="punct">.</span><span class="prop">unit</span><span class="punct">}`</span><span class="punct">);</span></div>
+          <div class="code-line"><span class="punct">};</span></div>
+          <div class="code-line cursor-line"><span class="cursor">|</span></div>
+        </div>
+      </div>
+      <div class="float-card card-ts">
+        <span class="fc-icon">TS</span>
+        <div>
+          <div class="fc-title">TypeScript Ready</div>
+          <div class="fc-sub">Type-safe from Day 1</div>
+        </div>
+      </div>
+      <div class="float-card card-live">
+        <span class="fc-dot live"></span>
+        <div>
+          <div class="fc-title">Live Collaboration</div>
+          <div class="fc-sub">12 students active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ CURRICULUM ══════════════════════ -->
+  <section class="units-section" id="units">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Full Curriculum</span>
+        <h2 class="section-title">Six Units to Mastery</h2>
+        <p class="section-desc">From semantic HTML to production-grade TypeScript — every concept hands-on, interactive, and project-driven.</p>
+      </div>
+
+      <div class="units-grid" id="unitsGrid">
+
+        <article class="unit-card" data-unit="1" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">I</div>
+            <div class="unit-badge html">HTML5 · CSS3</div>
+          </div>
+          <h3 class="unit-title">HTML5 & CSS3 Foundations</h3>
+          <p class="unit-desc">Master semantic markup, Flexbox, Grid, responsive design, and modern CSS workflows from the ground up.</p>
+          <ul class="unit-topics">
+            <li>Semantic HTML elements &amp; forms</li>
+            <li>Box model &amp; positioning</li>
+            <li>Flexbox &amp; Grid layout</li>
+            <li>Responsive design principles</li>
+            <li>Git &amp; GitHub fundamentals</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:72%"></div></div>
+            <button class="unit-btn" onclick="openUnit(1)">Open Unit →</button>
+          </div>
+        </article>
+
+        <article class="unit-card" data-unit="2" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">II</div>
+            <div class="unit-badge js">JavaScript</div>
+          </div>
+          <h3 class="unit-title">JavaScript Programming Fundamentals</h3>
+          <p class="unit-desc">Explore syntax, data types, control flow, functions, arrays, objects, and browser interaction.</p>
+          <ul class="unit-topics">
+            <li>Variables, scope &amp; operators</li>
+            <li>Control flow &amp; functions</li>
+            <li>Arrow functions &amp; closures</li>
+            <li>Arrays &amp; objects</li>
+            <li>Basic event handling</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:58%"></div></div>
+            <button class="unit-btn" onclick="openUnit(2)">Open Unit →</button>
+          </div>
+        </article>
+
+        <article class="unit-card" data-unit="3" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">III</div>
+            <div class="unit-badge adv">Advanced JS</div>
+          </div>
+          <h3 class="unit-title">Advanced JS & Async Programming</h3>
+          <p class="unit-desc">Dive into the event loop, promises, closures, prototypes, and ES6+ features powering modern apps.</p>
+          <ul class="unit-topics">
+            <li>Execution context &amp; scope chain</li>
+            <li>Closures &amp; prototype chain</li>
+            <li>Event loop &amp; concurrency</li>
+            <li>Promises &amp; async/await</li>
+            <li>Microtask &amp; macrotask queues</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:45%"></div></div>
+            <button class="unit-btn" onclick="openUnit(3)">Open Unit →</button>
+          </div>
+        </article>
+
+        <article class="unit-card" data-unit="4" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">IV</div>
+            <div class="unit-badge dom">DOM</div>
+          </div>
+          <h3 class="unit-title">DOM Manipulation & Modern Tooling</h3>
+          <p class="unit-desc">Master the DOM, event delegation, browser devtools, module bundling, and code quality practices.</p>
+          <ul class="unit-topics">
+            <li>DOM traversal &amp; manipulation</li>
+            <li>Dynamic styling &amp; updates</li>
+            <li>Event propagation &amp; delegation</li>
+            <li>Browser DevTools debugging</li>
+            <li>Linting &amp; formatting</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:33%"></div></div>
+            <button class="unit-btn" onclick="openUnit(4)">Open Unit →</button>
+          </div>
+        </article>
+
+        <article class="unit-card" data-unit="5" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">V</div>
+            <div class="unit-badge ts">TypeScript</div>
+          </div>
+          <h3 class="unit-title">TypeScript Fundamentals</h3>
+          <p class="unit-desc">Type annotations, interfaces, generics, type inference, union types, and the TypeScript compilation workflow.</p>
+          <ul class="unit-topics">
+            <li>Type system &amp; annotations</li>
+            <li>Interfaces &amp; type aliases</li>
+            <li>Union &amp; intersection types</li>
+            <li>Generics</li>
+            <li>TS compilation workflow</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:21%"></div></div>
+            <button class="unit-btn" onclick="openUnit(5)">Open Unit →</button>
+          </div>
+        </article>
+
+        <article class="unit-card" data-unit="6" tabindex="0">
+          <div class="unit-header">
+            <div class="unit-num">VI</div>
+            <div class="unit-badge qa">TS + QA</div>
+          </div>
+          <h3 class="unit-title">TypeScript for Web Apps & QA</h3>
+          <p class="unit-desc">Apply TypeScript to real web apps with type-safe models, API typing, testing, and code quality.</p>
+          <ul class="unit-topics">
+            <li>Type-safe data models</li>
+            <li>Component &amp; API typing</li>
+            <li>TS in frontend projects</li>
+            <li>Testing fundamentals</li>
+            <li>Static code analysis</li>
+          </ul>
+          <div class="unit-footer">
+            <div class="unit-progress-bar"><div class="upb-fill" style="--w:10%"></div></div>
+            <button class="unit-btn" onclick="openUnit(6)">Open Unit →</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ CLASSROOM ════════════════════════ -->
+  <section class="classroom-section" id="classroom">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Environment</span>
+        <h2 class="section-title">Interactive Classroom</h2>
+        <p class="section-desc">Code, chat, and collaborate in real time — your full dev environment, right in the browser.</p>
+      </div>
+
+      <div class="classroom-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="classroom-sidebar">
+          <div class="sidebar-block">
+            <h4 class="sb-title">📚 Current Unit</h4>
+            <div class="current-unit-display" id="currentUnitDisplay">
+              <div class="cud-num">I</div>
+              <div>
+                <div class="cud-name">HTML5 &amp; CSS3 Foundations</div>
+                <div class="cud-progress">Lesson 3 of 8</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <h4 class="sb-title">👥 Students Online</h4>
+            <div class="students-list" id="studentsList">
+              <div class="student-item"><span class="s-av" style="background:#f97316">A</span><span class="s-name">Arjun</span><span class="s-status typing">typing...</span></div>
+              <div class="student-item"><span class="s-av" style="background:#06b6d4">P</span><span class="s-name">Priya</span><span class="s-status active">active</span></div>
+              <div class="student-item"><span class="s-av" style="background:#8b5cf6">R</span><span class="s-name">Rahul</span><span class="s-status active">active</span></div>
+              <div class="student-item"><span class="s-av" style="background:#10b981">S</span><span class="s-name">Simran</span><span class="s-status away">away</span></div>
+              <div class="student-item"><span class="s-av" style="background:#ef4444">D</span><span class="s-name">Dev</span><span class="s-status active">active</span></div>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <h4 class="sb-title">🎯 Quick Quiz</h4>
+            <div class="quick-quiz" id="quickQuiz">
+              <p class="quiz-q" id="quizQuestion">Which CSS property creates a new stacking context?</p>
+              <div class="quiz-options" id="quizOptions">
+                <button class="qo-btn" onclick="answerQuiz(this, false)">display</button>
+                <button class="qo-btn" onclick="answerQuiz(this, false)">margin</button>
+                <button class="qo-btn" onclick="answerQuiz(this, true)">position: relative + z-index</button>
+                <button class="qo-btn" onclick="answerQuiz(this, false)">float</button>
+              </div>
+              <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="classroom-main">
+
+          <!-- TABS -->
+          <div class="classroom-tabs">
+            <button class="ctab active" data-tab="editor" onclick="switchTab(this,'editor')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              Code Editor
+            </button>
+            <button class="ctab" data-tab="video" onclick="switchTab(this,'video')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              Live Video
+            </button>
+            <button class="ctab" data-tab="whiteboard" onclick="switchTab(this,'whiteboard')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Whiteboard
+            </button>
+            <button class="ctab" data-tab="resources" onclick="switchTab(this,'resources')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Resources
+            </button>
+          </div>
+
+          <!-- EDITOR TAB -->
+          <div class="tab-panel active" id="tab-editor">
+            <div class="editor-toolbar">
+              <div class="et-left">
+                <select class="et-select" id="langSelect" onchange="changeLang(this)">
+                  <option value="html">HTML</option>
+                  <option value="css">CSS</option>
+                  <option value="js">JavaScript</option>
+                  <option value="ts">TypeScript</option>
+                </select>
+                <span class="et-filename" id="etFilename">index.html</span>
+              </div>
+              <div class="et-right">
+                <button class="et-btn" onclick="formatCode()" title="Format Code">⌥⇧F</button>
+                <button class="et-btn" onclick="copyCode()" title="Copy">⌘C</button>
+                <button class="et-btn run" onclick="runCode()">▶ Run</button>
+              </div>
+            </div>
+            <div class="editor-area">
+              <div class="line-numbers" id="lineNumbers"></div>
+              <textarea class="code-editor" id="codeEditor" spellcheck="false" placeholder="// Start coding here..."></textarea>
+            </div>
+            <div class="editor-output" id="editorOutput">
+              <div class="output-header">
+                <span>Output</span>
+                <button class="output-clear" onclick="clearOutput()">Clear</button>
+              </div>
+              <div class="output-body" id="outputBody">
+                <span class="output-placeholder">Run your code to see output here...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO TAB -->
+          <div class="tab-panel" id="tab-video">
+            <div class="video-room">
+              <div class="video-main-feed">
+                <div class="video-placeholder instructor">
+                  <div class="vp-icon">👨‍🏫</div>
+                  <div class="vp-name">Prof. Sharma — Instructor</div>
+                  <div class="vp-label">Live — Unit I: CSS Grid Demo</div>
+                  <div class="live-indicator"><span class="live-dot"></span>LIVE</div>
+                </div>
+              </div>
+              <div class="video-thumbnails">
+                <div class="vt-item active">
+                  <div class="vt-placeholder" style="background: linear-gradient(135deg,#fde68a,#fb923c)">🧑‍💻</div>
+                  <span>Arjun</span>
+                </div>
+                <div class="vt-item">
+                  <div class="vt-placeholder" style="background:linear-gradient(135deg,#a5f3fc,#06b6d4)">👩‍💻</div>
+                  <span>Priya</span>
+                </div>
+                <div class="vt-item">
+                  <div class="vt-placeholder" style="background:linear-gradient(135deg,#ddd6fe,#8b5cf6)">🧑‍🎓</div>
+                  <span>Rahul</span>
+                </div>
+                <div class="vt-item muted">
+                  <div class="vt-placeholder" style="background:linear-gradient(135deg,#bbf7d0,#10b981)">🎓</div>
+                  <span>You</span>
+                </div>
+              </div>
+              <div class="video-controls">
+                <button class="vc-btn" onclick="toggleVC(this,'mic')" title="Mute">🎙️</button>
+                <button class="vc-btn" onclick="toggleVC(this,'cam')" title="Camera">📷</button>
+                <button class="vc-btn" onclick="toggleVC(this,'screen')" title="Share Screen">🖥️</button>
+                <button class="vc-btn raise" onclick="raiseHand()" title="Raise Hand">✋</button>
+                <button class="vc-btn end" onclick="endCall()" title="End Call">📵</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WHITEBOARD TAB -->
+          <div class="tab-panel" id="tab-whiteboard">
+            <div class="whiteboard-container">
+              <div class="wb-toolbar">
+                <button class="wb-tool active" id="wbPen" onclick="setWbTool('pen',this)" title="Pen">✏️</button>
+                <button class="wb-tool" id="wbEraser" onclick="setWbTool('eraser',this)" title="Eraser">🧹</button>
+                <button class="wb-tool" id="wbRect" onclick="setWbTool('rect',this)" title="Rectangle">⬜</button>
+                <input type="color" class="wb-color" id="wbColor" value="#1e3a5f" title="Color" />
+                <input type="range" class="wb-size" id="wbSize" min="1" max="20" value="3" title="Brush size" />
+                <button class="wb-tool clear" onclick="clearWhiteboard()" title="Clear All">🗑️</button>
+                <button class="wb-tool" onclick="downloadWB()" title="Download">💾</button>
+              </div>
+              <canvas class="whiteboard-canvas" id="whiteboardCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- RESOURCES TAB -->
+          <div class="tab-panel" id="tab-resources">
+            <div class="resources-grid">
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">📄</div>
+                <div class="rc-body">
+                  <div class="rc-title">Unit I Slides</div>
+                  <div class="rc-meta">HTML5 & CSS3 · 24 slides</div>
+                </div>
+                <span class="rc-tag pdf">PDF</span>
+              </a>
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">🎬</div>
+                <div class="rc-body">
+                  <div class="rc-title">Flexbox Deep Dive</div>
+                  <div class="rc-meta">Video · 42 min</div>
+                </div>
+                <span class="rc-tag video">Video</span>
+              </a>
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">💻</div>
+                <div class="rc-body">
+                  <div class="rc-title">JS Async Lab</div>
+                  <div class="rc-meta">Hands-on coding · 30 min</div>
+                </div>
+                <span class="rc-tag lab">Lab</span>
+              </a>
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">📝</div>
+                <div class="rc-body">
+                  <div class="rc-title">TypeScript Cheatsheet</div>
+                  <div class="rc-meta">Reference · 4 pages</div>
+                </div>
+                <span class="rc-tag pdf">PDF</span>
+              </a>
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">🔗</div>
+                <div class="rc-body">
+                  <div class="rc-title">MDN Web Docs</div>
+                  <div class="rc-meta">External resource</div>
+                </div>
+                <span class="rc-tag link">Link</span>
+              </a>
+              <a href="#" class="resource-card" onclick="return false">
+                <div class="rc-icon">🗂️</div>
+                <div class="rc-body">
+                  <div class="rc-title">Git Workflow Guide</div>
+                  <div class="rc-meta">Version control · 8 pages</div>
+                </div>
+                <span class="rc-tag pdf">PDF</span>
+              </a>
+            </div>
+          </div>
+
+        </main>
+
+        <!-- CHAT -->
+        <aside class="classroom-chat">
+          <div class="chat-header">
+            <h4>Class Chat</h4>
+            <span class="chat-count" id="chatCount">5 online</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg">
+              <span class="cm-av" style="background:#f97316">A</span>
+              <div class="cm-body">
+                <div class="cm-name">Arjun <span class="cm-time">2m ago</span></div>
+                <div class="cm-text">Can someone explain the difference between <code>let</code> and <code>const</code>?</div>
+              </div>
+            </div>
+            <div class="chat-msg">
+              <span class="cm-av" style="background:#06b6d4">P</span>
+              <div class="cm-body">
+                <div class="cm-name">Priya <span class="cm-time">1m ago</span></div>
+                <div class="cm-text"><code>const</code> is block-scoped and cannot be reassigned. <code>let</code> can be reassigned! 😊</div>
+              </div>
+            </div>
+            <div class="chat-msg instructor">
+              <span class="cm-av" style="background:#1e3a5f">🎓</span>
+              <div class="cm-body">
+                <div class="cm-name">Prof. Sharma <span class="cm-time">just now</span><span class="cm-badge">Instructor</span></div>
+                <div class="cm-text">Great answer Priya! Remember — <code>const</code> still allows mutation of objects/arrays, just not reassignment.</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question..." maxlength="200" />
+            <button class="chat-send" onclick="sendChat()" title="Send">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════ TOOLS ═══════════════════════════ -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Learning Tools</span>
+        <h2 class="section-title">Built for Engagement</h2>
+        <p class="section-desc">Every tool you need to code, quiz, track, and collaborate — no extra software required.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-card featured">
+          <div class="tc-icon">⚡</div>
+          <h3>Live Code Editor</h3>
+          <p>Write HTML, CSS, JavaScript, and TypeScript with syntax highlighting and real-time output preview.</p>
+          <div class="tc-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>TS</span></div>
+        </div>
+        <div class="tool-card">
+          <div class="tc-icon">🎯</div>
+          <h3>Smart Quizzes</h3>
+          <p>Auto-generated quizzes after each lesson with instant feedback and explanations.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tc-icon">🖌️</div>
+          <h3>Interactive Whiteboard</h3>
+          <p>Draw diagrams, annotate code, and brainstorm architecture together in real time.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tc-icon">📊</div>
+          <h3>Progress Analytics</h3>
+          <p>Track every student's journey unit by unit with detailed visual progress reports.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tc-icon">🔗</div>
+          <h3>Git Integration</h3>
+          <p>Submit assignments via GitHub, review diffs, and practice version control workflows.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tc-icon">🧪</div>
+          <h3>Test Runner</h3>
+          <p>Write and run unit tests directly in the browser. See coverage. Practice TDD.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ COLLABORATE ════════════════════════ -->
+  <section class="collaborate-section" id="collaborate">
+    <div class="container collab-inner">
+      <div class="collab-text">
+        <span class="section-tag">Real-Time Collaboration</span>
+        <h2 class="section-title">Code Together, Grow Together</h2>
+        <p>Pair programming, live code reviews, shared whiteboards, and breakout rooms — EduSphere brings the best of in-person learning to any device, anywhere.</p>
+        <ul class="collab-features">
+          <li><span class="cf-check">✓</span> Simultaneous editing with presence indicators</li>
+          <li><span class="cf-check">✓</span> Instructor can highlight and annotate your code</li>
+          <li><span class="cf-check">✓</span> Breakout rooms for group projects</li>
+          <li><span class="cf-check">✓</span> Screen sharing with annotation overlay</li>
+          <li><span class="cf-check">✓</span> GitHub-integrated assignment submission</li>
+        </ul>
+        <button class="btn-primary large" onclick="scrollToSection('enroll')">Join a Live Session</button>
+      </div>
+      <div class="collab-visual">
+        <div class="collab-card-stack">
+          <div class="ccs-card card-a">
+            <div class="ccs-header">
+              <span class="ccs-dot green"></span>
+              <span class="ccs-title">pair-session.ts</span>
+            </div>
+            <div class="ccs-code">
+              <div><span class="kw">type</span> <span class="type">Skill</span> <span class="punct">=</span> <span class="str">'html'</span> <span class="punct">|</span> <span class="str">'css'</span> <span class="punct">|</span> <span class="str">'ts'</span><span class="punct">;</span></div>
+              <div><span class="kw">const</span> <span class="var">team</span><span class="punct">:</span> <span class="type">Skill</span><span class="punct">[]</span> <span class="punct">=</span> <span class="punct">[</span><span class="str">'html'</span><span class="punct">,</span><span class="str">'ts'</span><span class="punct">];</span></div>
+            </div>
+            <div class="ccs-cursors">
+              <span class="ccs-cursor" style="left:60px;top:38px;background:#f97316">Arjun</span>
+              <span class="ccs-cursor" style="left:140px;top:58px;background:#06b6d4">Priya</span>
+            </div>
+          </div>
+          <div class="ccs-card card-b">
+            <div class="ccs-header">
+              <span class="ccs-dot orange"></span>
+              <span class="ccs-title">Review Request</span>
+            </div>
+            <p class="ccs-msg">Prof. Sharma commented on line 12: "Great use of generics here! 🎉"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ ENROLL ════════════════════════════ -->
+  <section class="enroll-section" id="enroll">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get Started</span>
+        <h2 class="section-title">Enroll Today</h2>
+        <p class="section-desc">Join thousands of learners building real-world web development skills.</p>
+      </div>
+
+      <div class="enroll-layout">
+        <form class="enroll-form" id="enrollForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Arjun" required />
+              <span class="form-error" id="errFirstName"></span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Singh" required />
+              <span class="form-error" id="errLastName"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="arjun@example.com" required />
+            <span class="form-error" id="errEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="level">Experience Level</label>
+            <select id="level" name="level" required>
+              <option value="">Select your level...</option>
+              <option value="beginner">Beginner — No prior experience</option>
+              <option value="intermediate">Intermediate — Know HTML/CSS basics</option>
+              <option value="advanced">Advanced — Comfortable with JavaScript</option>
+            </select>
+            <span class="form-error" id="errLevel"></span>
+          </div>
+          <div class="form-group">
+            <label>Learning Goals (select all that apply)</label>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" name="goals" value="html" /><span>HTML &amp; CSS Mastery</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="goals" value="js" /><span>JavaScript &amp; Async</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="goals" value="ts" /><span>TypeScript</span></label>
+              <label class="checkbox-item"><input type="checkbox" name="goals" value="fullstack" /><span>Full-Stack Development</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Anything else you'd like us to know?</label>
+            <textarea id="message" name="message" placeholder="Tell us about your background, goals, or questions..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-primary large full-width">
+            Enroll Now — It's Free
+          </button>
+          <div class="form-success" id="formSuccess">
+            🎉 You're enrolled! Check your email for next steps.
+          </div>
+        </form>
+
+        <div class="enroll-benefits">
+          <h3>Why EduSphere?</h3>
+          <div class="benefit-item">
+            <div class="bi-icon">🆓</div>
+            <div><strong>Free to Start</strong><p>Access all Unit I content free. No credit card needed.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="bi-icon">🎓</div>
+            <div><strong>Certificate Included</strong><p>Get a verified certificate upon completing all 6 units.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="bi-icon">🕐</div>
+            <div><strong>Learn at Your Pace</strong><p>Recorded sessions + live classes. Rewatch anytime.</p></div>
+          </div>
+          <div class="benefit-item">
+            <div class="bi-icon">👨‍🏫</div>
+            <div><strong>Expert Instructors</strong><p>Industry professionals with 10+ years of experience.</p></div>
+          </div>
+          <div class="testimonial">
+            <p class="t-text">"EduSphere's interactive environment made TypeScript finally click for me. The live coding sessions are gold."</p>
+            <div class="t-author">
+              <span class="t-av" style="background:#8b5cf6">R</span>
+              <div><strong>Rahul M.</strong><div class="t-role">Frontend Developer at TechMahindra</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ FOOTER ═════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">EduSphere</span>
+        </a>
+        <p>Building the next generation of web developers, one interactive lesson at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h5>Curriculum</h5>
+          <a href="#">HTML &amp; CSS</a>
+          <a href="#">JavaScript</a>
+          <a href="#">Advanced JS</a>
+          <a href="#">DOM &amp; Tooling</a>
+          <a href="#">TypeScript</a>
+        </div>
+        <div class="fl-col">
+          <h5>Platform</h5>
+          <a href="#">Live Classroom</a>
+          <a href="#">Code Editor</a>
+          <a href="#">Whiteboard</a>
+          <a href="#">Quiz Engine</a>
+        </div>
+        <div class="fl-col">
+          <h5>Community</h5>
+          <a href="#">Discord</a>
+          <a href="#">GitHub</a>
+          <a href="#">Forums</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduSphere. Made with ♥ for learners.</span>
+      <span>Privacy · Terms · Contact</span>
+    </div>
+  </footer>
+
+  <!-- MODAL for Unit Details -->
+  <div class="modal-overlay" id="unitModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
